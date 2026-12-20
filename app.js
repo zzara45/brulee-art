@@ -131,6 +131,7 @@ function transition(t){
 }
 function onScroll(){
  progress=clamp(scrollY/(stage.offsetHeight*1.1))
+ header.style.setProperty("--backing",ease((progress-.8)/.2))
  transition(progress)
  if(progress>.9&&!video.paused){video.pause();pausedAway=true}
  else if(progress<.8&&pausedAway&&!manual){pausedAway=false;play()}

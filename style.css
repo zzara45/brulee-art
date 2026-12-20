@@ -12,7 +12,7 @@ img{display:block;max-width:100%}
 h1,h2,p,figure{margin:0}h1,h2{font:350 clamp(54px,6.6vw,134px)/.93 Art;letter-spacing:-.05em}
 .caps{text-transform:uppercase;letter-spacing:.24em;font:500 clamp(10px,.87vw,16px)/1.6 Arial,sans-serif;margin-bottom:1.55rem}
 .under{display:inline-block;border-bottom:1px solid;padding-block:6px;line-height:1.4}
-header{height:clamp(74px,7vw,104px);position:fixed;inset:0 0 auto;z-index:9;display:flex;align-items:center;padding:0 4vw;font-size:clamp(14px,1.08vw,19px);background:linear-gradient(#fffaf4f5,#fffaf4c9 59%,#fffaf400);transition:opacity .55s}
+header{height:clamp(74px,7vw,104px);position:fixed;inset:0 0 auto;z-index:9;display:flex;align-items:center;padding:0 4vw;font-size:clamp(14px,1.08vw,19px);transition:opacity .55s}
 header nav{position:absolute;left:50%;transform:translateX(-50%);display:flex;gap:2.6vw}
 header:has(#menu[aria-expanded=true]){background:var(--paper)}
 #menu{display:none}
@@ -303,7 +303,7 @@ footer:before{background-position:bottom;mask-image:linear-gradient(transparent,
 .copy>p:not(.caps){margin:1.5em 0;max-width:38em}
 .copy details{margin-bottom:1em}
 .fullBrief{display:block;width:fit-content;margin-top:1.5em}
-.inner header{background:linear-gradient(#fffbf6,#fffbf6d9 70%,transparent)}
+
 .inner .brand{top:50%;position:absolute;left:calc(4vw + clamp(55px,5vw,85px))}
 .inner main{padding-top:clamp(95px,10vw,160px)}
 .inner main:before{background-size:100% auto;mask-image:linear-gradient(black,transparent 90vh)}
@@ -359,9 +359,16 @@ footer:before{background-position:bottom;mask-image:linear-gradient(transparent,
 #links a{padding-block:5px}
 @media(min-width:981px) and (max-width:1120px){#links{gap:1.25vw}}
 /* Keep controls readable as the page scrolls behind the masthead. */
-body:not(.intro) header{background:#fcf7f1}
-body:not(.intro) header:after{content:"";position:absolute;inset:100% 0 auto;height:16px;background:linear-gradient(#fcf7f1,transparent);pointer-events:none}
-#links{z-index:1}
+header>.under{position:relative}
+.inner header{--backing:1}
+header>.under,header nav{text-shadow:0 0 3px #fffaf4,0 0 7px #fffaf4}
+#menu i{filter:drop-shadow(0 0 2px #fffaf4)}
+header>:is(.brand,.under,nav,#menu):before{
+ content:"";position:absolute;inset:-22px -20px;z-index:-1;pointer-events:none;
+ background:radial-gradient(ellipse,#fcf7f1 22%,#fcf7f1bc 46%,transparent 72%);
+ opacity:var(--backing,0)
+}
+header>.under{isolation:isolate}
 .invitation{width:100%;aspect-ratio:1.42;margin-bottom:1.5em}
 .invitation img{object-position:center 55%}
 img[aria-haspopup=dialog]{cursor:zoom-in}
