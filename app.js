@@ -109,6 +109,9 @@ function transition(t){
  const still=reduced.matches
  const reveal=ease((t-.18)/.68)
  cake.style.opacity=still?reveal:1
+ // The sticky scene is already in the viewport while the painting is playing.
+ if(t>=.56&&!cake.hasAttribute('data-entered'))cake.setAttribute('data-entered','')
+ else if(t<.25)cake.removeAttribute('data-entered')
  cake.style.visibility=t<=.18?'hidden':'visible'
  cake.style.maskImage=still||reveal===1?'none':
   `linear-gradient(171deg,transparent ${116*reveal-16}%,black ${116*reveal}%)`

@@ -12,11 +12,11 @@
     if(entry.boundingClientRect.top >= entry.rootBounds?.bottom || entry.boundingClientRect.bottom <= 0) el.removeAttribute('data-open')
     continue
    }
-   if(entry.intersectionRatio < .055 || el.hasAttribute('data-open')) continue
+   if(entry.intersectionRatio < .14 || el.hasAttribute('data-open')) continue
    el.setAttribute('data-open','')
    reveal(el,Math.min(order++,3)*85)
   }
- },{threshold:[0,.055]}) : null
+ },{threshold:[0,.14]}) : null
 
  // Irregular concentric strokes expand beneath the existing relief mask.
  function edge(radius,phase){
@@ -29,13 +29,18 @@
   }
   return 'polygon('+points.join(',')+')'
  }
- const frames=[{clipPath:edge(4,0),opacity:0},{clipPath:edge(32,1),offset:.36,opacity:1},{clipPath:edge(54,2),offset:.7,opacity:1},{clipPath:edge(98,3),opacity:1}]
+ const frames=[
+  {clipPath:edge(8,0),scale:'.72',opacity:0},
+  {clipPath:edge(28,1),scale:'.83',offset:.32,opacity:1},
+  {clipPath:edge(50,2),scale:'.94',offset:.67,opacity:1},
+  {clipPath:edge(98,3),scale:'1',opacity:1}
+ ]
  function reveal(el,delay=0){
   if(reduced.matches || !el.animate) return
   const img=el.matches('img')?el:el.querySelector('img')
   if(!img.complete) return // the load listener starts it when the image is ready
   active.get(el)?.cancel()
-  const anim=el.animate(frames,{duration:el.closest('#notes')?930:1380,delay,fill:'backwards',easing:'cubic-bezier(.27,.1,.24,1)'})
+  const anim=el.animate(frames,{duration:el.closest('#notes')?1330:1680,delay,fill:'backwards',easing:'cubic-bezier(.32,.08,.28,1)'})
   active.set(el,anim)
  }
  function observe(el){
@@ -44,6 +49,21 @@
   if(observer){el.classList.add('aperture');observer.observe(el)}
  }
  document.querySelectorAll(targets).forEach(observe)
+ // Trigger the birthday opening from scroll progress, not the sticky container's position.
+ const birthday=document.querySelector('.cake')
+ if(birthday){
+  const img=birthday.querySelector('img')
+  img.classList.add('aperture')
+  function syncCake(){
+   const open=birthday.hasAttribute('data-entered')
+   img.toggleAttribute('data-open',open)
+   if(open)reveal(img)
+   else active.get(img)?.cancel()
+  }
+  new MutationObserver(syncCake).observe(birthday,{attributes:true,attributeFilter:['data-entered']})
+  img.addEventListener('load',syncCake)
+  syncCake()
+ }
  // Album thumbnails are rebuilt when the selected format changes.
  const notes=document.getElementById('notes')
  if(notes)new MutationObserver(records=>{

@@ -255,7 +255,7 @@ footer:before{background-position:bottom;mask-image:linear-gradient(transparent,
  #notes p:after{top:8%;width:29%;left:-20%}
  .tabs{margin:28px auto 10px}
  #album:before{width:140%}
- #album{overflow:clip}
+ #album{overflow:clip;padding-top:clamp(100px,9vw,162px)}
  #faq{padding:50px 7vw}
  #servicePhoto,figure img{width:110%;margin-left:-5%}
  #agency,#services,#contact{gap:28px;padding-block:50px}
@@ -289,12 +289,12 @@ footer:before{background-position:bottom;mask-image:linear-gradient(transparent,
 #album{padding-inline:max(2vw,(100vw - 1680px)/2)}
 #album .tabs{margin-top:1.5rem}
 .scene,.inner main{position:relative;z-index:2;isolation:isolate;overflow:clip}
-.scene{display:grid;grid-template-columns:1.2fr 1fr;align-items:center;gap:2%;padding:5vw max(5vw,(100vw - 1580px)/2)}
+.scene{display:grid;grid-template-columns:1.43fr 1fr;align-items:center;gap:2%;padding:5vw max(5vw,(100vw - 1580px)/2)}
 .scene:before,.inner main:before{content:"";position:absolute;inset:0;z-index:-2;background:url(assets/impasto.webp) center/cover;mask-image:linear-gradient(transparent,black 12%,black 89%,transparent)}
-.scene:nth-of-type(even){grid-template-columns:1fr 1.2fr}
+.scene:nth-of-type(even){grid-template-columns:1fr 1.43fr}
 .scene:nth-of-type(even):before{transform:scaleX(-1)}
 .scene:nth-of-type(even) .relief{order:2;margin-left:0}
-.scene .relief{width:117%;aspect-ratio:1.24;margin-left:-17%}
+.scene .relief{width:117%;aspect-ratio:1.16;margin-left:-17%}
 .relief{display:block}
 .relief img{position:absolute;inset:0}
 .copy{position:relative;isolation:isolate;min-width:0;padding:2vw}
@@ -311,13 +311,13 @@ footer:before{background-position:bottom;mask-image:linear-gradient(transparent,
 .galleryNav,#films,#photos{text-align:center}
 .galleryNav{display:flex;justify-content:center;gap:5vw;padding:15px 0}
 #films,#photos{padding:4vw max(5vw,(100vw - 1440px)/2)}
-.films,.photos{display:grid;grid-template-columns:repeat(3,1fr);gap:2vw}
+.films,.photos{display:grid;grid-template-columns:repeat(3,1fr);gap:1vw}
 .films button{font:italic 450 clamp(22px,2.6vw,52px) Art}
-.films button:first-child{grid-column:1/-1;width:90%;justify-self:center}
+.films button:first-child{grid-column:1/-1;width:100%;justify-self:center}
 .films .relief{aspect-ratio:.83}
 .films button:first-child .relief{aspect-ratio:2}
 .films i{display:grid;place-items:center;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);border:1px solid white;color:white;width:clamp(48px,5vw,80px);aspect-ratio:1;border-radius:50%;background:#341d1147;font:20px Arial}
-.photos{margin:4vw 0}
+.photos{margin:4vw 0;grid-template-columns:repeat(2,1fr)}
 .photos button{aspect-ratio:1.23}
 .photos button,.films .relief{transition:scale .45s}
 
@@ -341,17 +341,17 @@ footer:before{background-position:bottom;mask-image:linear-gradient(transparent,
  #notes .photo{aspect-ratio:1.48}
  #notes p{padding-left:1em}
  .scene{padding:36px 6vw}
- .scene .relief,.scene:nth-of-type(even) .relief{width:119%;margin-left:-13%;order:0;aspect-ratio:1.45}
+ .scene .relief,.scene:nth-of-type(even) .relief{width:132%;margin-left:-16%;order:0;aspect-ratio:1.16}
  .copy h2{font-size:clamp(42px,11vw,70px)}
- .films,.photos{grid-template-columns:1fr 1fr}
+ .films,.photos{grid-template-columns:1fr}
  .films button:first-child,.films button:last-child,.photos button:first-child{grid-column:1/-1;width:100%}
- .films button:first-child .relief,.films button:last-child .relief,.photos button:first-child{aspect-ratio:1.5}
+ .films button:first-child .relief,.photos button:first-child{aspect-ratio:1.18}
  .films{row-gap:24px}
  #films,#photos{padding:36px 4vw}
  .inner main:before{background-size:auto 90vh}
  .inner .brand{width:clamp(85px,23vw,110px);left:calc(4vw + clamp(42.5px,11.5vw,55px))}
 }
-#album{overflow:clip}
+#album{overflow:clip;padding-top:clamp(100px,9vw,162px)}
 .films i:before{content:'';border:9px solid transparent;border-left:15px solid white;margin-left:12px}
 .scene img[src$="birthday.webp"]{object-position:center 31%}
 .inner #petals{opacity:.57}
@@ -362,7 +362,7 @@ footer:before{background-position:bottom;mask-image:linear-gradient(transparent,
 body:not(.intro) header{background:#fcf7f1}
 body:not(.intro) header:after{content:"";position:absolute;inset:100% 0 auto;height:16px;background:linear-gradient(#fcf7f1,transparent);pointer-events:none}
 #links{z-index:1}
-.invitation{width:min(90%,420px);aspect-ratio:1.7;margin-bottom:1.5em}
+.invitation{width:100%;aspect-ratio:1.42;margin-bottom:1.5em}
 .invitation img{object-position:center 55%}
 img[aria-haspopup=dialog]{cursor:zoom-in}
 img[aria-haspopup=dialog]:focus-visible,.photo:focus-visible{filter:brightness(.83)}
@@ -376,4 +376,33 @@ img[aria-haspopup=dialog]:focus-visible,.photo:focus-visible{filter:brightness(.
 }
 @media(prefers-reduced-motion:no-preference){
  .aperture:not([data-open]){opacity:0}
+}
+/* Broad openings keep the final artwork anchored, even during a fast scroll. */
+#album .photo,.relief img{mask-size:104% 105%}
+.cake img{transform-origin:68% 48%}
+@media(max-aspect-ratio:11/10){.cake img{transform-origin:50% 50%}}
+@media(min-width:761px){
+ #album .spread{grid-template-columns:1.12fr 1fr;margin-inline:-3.5vw 0}
+ #notes>div{grid-template-columns:1.45fr 1fr}
+ #notes .photo{aspect-ratio:1.58}
+ #films,#photos{padding-inline:max(2vw,(100vw - 1640px)/2)}
+ #agency figure img,#servicePhoto{aspect-ratio:1;height:auto}
+}
+@media(max-width:760px){
+ #album .spread{padding:0;gap:4vw}
+ #album #mainPic{width:118%;margin-left:-9%;aspect-ratio:1.23}
+ #notes{gap:6vw}
+ #notes>div{grid-template-columns:1fr;gap:0}
+ #album #notes .photo{width:110%;margin-left:-5%;aspect-ratio:1.62;transform:none}
+ #notes p{padding:.35em 0;text-align:center;font-size:clamp(17px,4vw,25px)}
+ #notes em{font-size:1.64em}
+ #notes p:after{display:none}
+ #album .tabs{margin-top:8vw}
+ #agency figure img,#servicePhoto{width:131%;margin-left:-15.5%;height:auto;max-height:none;aspect-ratio:1.16}
+ #agency figcaption{margin-top:.1em}
+ .invitation{width:129%;margin-left:-14.5%;aspect-ratio:1.25}
+ .photos,.films{margin-inline:-10vw;row-gap:5vw}
+ .photos button{aspect-ratio:1.22}
+ .films .relief{aspect-ratio:.96}
+ .films button{font-size:clamp(24px,6vw,36px)}
 }
