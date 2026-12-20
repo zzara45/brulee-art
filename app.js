@@ -184,7 +184,6 @@ function choose(index){
   div.querySelector('button').onclick=()=>openPic(j+1)
   $('#notes').append(div)
  })
- if(!reduced.matches)$('.spread').animate([{opacity:.32,transform:'translateY(12px)'},{opacity:1,transform:'none'}],{duration:540})
 }
 tabs.forEach((b,i)=>b.onclick=()=>choose(i))
 choose(1)
@@ -200,7 +199,6 @@ all('#services details').forEach(el=>el.ontoggle=()=>{
  all('#services details').forEach(other=>{if(other!==el)other.open=false})
  const pic=$('#servicePhoto')
  pic.src='assets/'+el.dataset.image+'.webp';pic.alt=el.querySelector('summary').textContent
- if(!reduced.matches)pic.animate([{opacity:.45},{opacity:1}],{duration:600})
 })
 const form=$('form')
 function brief(){
