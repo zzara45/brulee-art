@@ -11,14 +11,19 @@ function play(){
  video.play().catch(()=>{manual=true;freeze=true;controls()})
 }
 $('#pause').onclick=()=>{
- if(video.ended){video.currentTime=0;manual=false;play()}
+ if(video.ended){
+   start=performance.now();video.currentTime=0;manual=false;intro()
+   setTimeout(()=>{if(!manual&&progress<.9)play();else pausedAway=true},1800)
+ }
  else if(video.paused){manual=false;play()}
  else{manual=true;video.pause()}
  controls()
 }
 video.onseeked=()=>intro()
-video.onplaying=video.onpause=video.onended=controls
-if(!freeze)play()
+video.onplaying=video.onpause=controls
+video.onended=()=>{controls();intro()}
+let start=performance.now()
+if(!freeze)setTimeout(()=>{if(!manual&&progress<.9)play();else pausedAway=true},1800)
 controls()
 function closeNav(){menu.setAttribute('aria-expanded','false')}
 menu.onclick=()=>menu.setAttribute('aria-expanded',menu.getAttribute('aria-expanded')!=='true')
@@ -35,26 +40,27 @@ all('a[href^="#"]').forEach(a=>a.onclick=e=>{
 })
 const mark=$('.brand'),words=$('.words')
 function intro(){
- const T=freeze||video.error?4:video.currentTime
- const p=Math.max(ease((T-1.42)/2.28),ease(progress*8)),z=ease(p),M=portrait.matches
- const w=innerWidth,h=stage.offsetHeight
+ const T=video.currentTime,M=portrait.matches
+ const z=freeze||video.error?1:Math.max(ease((performance.now()-start-1250)/1840),ease(progress*8))
+ const w=document.documentElement.clientWidth,h=stage.offsetHeight
  const small=Math.min(w<396?89:170,Math.max(105,w*.1))
- const big=M?Math.min(w*.75,h*.42):Math.min(w*.43,h*.88)
+ const big=M?Math.min(w*.8,h*.51):Math.min(w*.47,h*.92)
  const travel=(x,y)=>x+(y-x)*z
  mark.style.width=travel(big,small)+'px'
- mark.style.left=travel(w*(M?.44:.26),w*.96-small*.5)+'px'
- mark.style.top=(travel(h*(M?.735:.45),header.offsetHeight*.49)-Math.sin(z*Math.PI)*h*.11)+'px'
- mark.style.transform='translate(-50%,-50%) perspective(1000px) rotateY('+(-9*(1-z))+'deg)'
- const hidden=z<.99
- document.body.classList.toggle('intro',hidden)
- header.inert=hidden
- const u=ease((T-5.62)/3.35),arc=Math.sin(Math.PI*u)**2
- words.style.opacity=Math.max(ease((T-2.85)/.85),ease(progress*8))
- words.style.left=(M?47+6*u:22+56*u)+'%'
- words.style.top=(M?74+arc:47+29*arc)+'%'
- words.style.transform='translate(-50%,-50%) scale('+(M?1:1-.19*arc)+')'
+ mark.style.left=travel(w*.5,w*.96-small*.5)+'px'
+ mark.style.top=(travel(h*.46,header.offsetHeight*.49)-Math.sin(z*Math.PI)*h*.07)+'px'
+ document.body.classList.toggle('intro',z<.99)
+ header.inert=z<.99
+ hero.style.setProperty('--intro',1-ease(z*2.6))
+ $('h1').style.top=h*.46+big*.235+'px'
+ const u=ease((T-5.62)/3.35)
  video.style.objectPosition=(M?91-51*u:74-36*u)+'% top'
- all('h1 b').forEach((b,j)=>b.style.transform='translateY('+(-100*ease((T-6.36-Math.floor(j/2)*1.03)/.72))+'%)')
+ const returned=video.ended||video.error||freeze
+ hero.classList.toggle('returned',!!returned)
+ const side=M?50:22+56*u
+ words.style.left=(returned&&!M?22:side)+'%'
+ words.style.top=(M?79:51+29*Math.sin(Math.PI*u)**2)+'%'
+ words.style.opacity=Math.max(ease((T-.95)/1.5),ease(progress*8),returned?1:0)
 }
 const paint=$('#paint'),pc=paint.getContext('2d')
 const W=720,H=405,sin=Math.sin,rnd=i=>Math.abs(sin(i*234.7+1)*73456.65)%1
@@ -139,7 +145,7 @@ function petals(time,depth){
 function animate(now){
  if(!stamp)stamp=now
  if(now-stamp>=30){
-  if(!video.paused&&progress<.95)intro()
+  if(progress<.95&&(!video.paused||document.body.classList.contains('intro')||performance.now()-start<3250))intro()
   if(!reduced.matches&&(video.currentTime>8||scrollY>35)){
    wind+=Math.min(.08,(now-stamp)/1000)
    petals(wind+8,scrollY/stage.offsetHeight)
@@ -150,11 +156,11 @@ function animate(now){
 }
 requestAnimationFrame(animate)
 const collections=[
- {name:'Свадьба',colors:['#fff8e9','#d6bead','#ba9175','#997b68'],images:[
+ {name:'Свадьба',images:[
  ['dance','Первый танец'],['letter','Приглашение','Бумага с тиснением и шёлковая лента'],['rings','Кольца','Тёплый блеск на тонкой вуали'],['table','Ужин','Свет свечей и драпировки над столом']]},
- {name:'День рождения',colors:['#f5e1d7','#d7a29b','#c4b3a4','#ddaea7'],images:[
+ {name:'День рождения',images:[
  ['album','Вечер на веранде'],['album','Цветы','Пионы в оттенках пудры'],['album','Сервировка','Хрусталь и шёлк'],['album','Торт','Свечи для желания']]},
- {name:'Частный ужин',colors:['#f9e9d8','#dfcfbf','#b6a79d','#97766c'],images:[
+ {name:'Частный ужин',images:[
  ['family','В кругу близких'],['salon','Площадка','Камерный зал с роялем'],['piano','Музыка','Живое выступление для гостей'],['celebration','Десерт','Шоколадный торт и серебряные акценты']]}
 ]
 const dialog=$('dialog'),tabs=all('.tabs button')
@@ -167,8 +173,7 @@ function setPhoto(el,i){
 function openPic(i){
  slide=(i+4)%4
  const [file,title,desc]=current.images[slide]
- $('dialog img').src='assets/'+file+'.webp'
- $('dialog img').alt=title
+ setPhoto($('dialog img'),slide)
  $('dialog p').textContent=desc?title+' · '+desc:title
  if(!dialog.open){dialog.dataset.y=scrollY;dialog.showModal()}
 }
@@ -178,7 +183,6 @@ function choose(index){
  $('#albumTitle').textContent=current.name
  $('.albumAsk').dataset.format=current.name
  setPhoto($('#mainPic img'),0)
- $('#palette').innerHTML=current.colors.map(c=>'<i style="background:'+c+'"></i>').join('')
  $('#notes').replaceChildren()
  current.images.slice(1).forEach(([,title,desc],j)=>{
   const div=document.createElement('div')

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" preserveAspectRatio="none">
+<filter id="f" x="-20%" y="-20%" width="140%" height="140%">
+<feTurbulence baseFrequency=".022 .055" numOctaves="5" result="n"/>
+<feDisplacementMap in="SourceGraphic" in2="n" scale="46" xChannelSelector="R" yChannelSelector="G"/>
+</filter>
+<g filter="url(#f)"><path d="M61 170Q78 72 476 22L421 51 547 35 518 54Q580 56 554 146L584 124 567 245Q618 348 513 409L556 391Q499 516 161 548L246 516 69 571 98 509 32 516 72 440 17 467 49 391 27 345 64 259 32 276 98 152Z"/>
+<path opacity=".55" d="M34 198Q132 35 535 18L106 177 18 372 48 349 19 513 583 390Q378 552 42 585L82 506 12 537 53 239Z"/></g></svg>
