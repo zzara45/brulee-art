@@ -429,3 +429,18 @@ img[aria-haspopup=dialog]:focus-visible,.photo:focus-visible{filter:brightness(.
 @media(max-width:980px) and (min-aspect-ratio:11/10) and (max-height:500px){
  .cake img{inset:15% 2% auto auto;width:min(55%,102svh);height:70%;object-position:right center;mask:url(assets/relief.svg) center/100% 100% no-repeat}
 }
+/* Light follows the transparent contours of the wordmark and the CTA glyphs. */
+header .brand img{
+ filter:drop-shadow(0 0 2px #fffdf6) drop-shadow(0 0 6px #fff3daed) drop-shadow(0 0 13px #ffe4b98c)
+}
+@media (prefers-reduced-motion:no-preference) and (forced-colors:none){
+ @supports (background-clip:text) or (-webkit-background-clip:text){
+  body:not(.intro) header .glint{
+   background:linear-gradient(110deg,currentColor 46%,#a36c41 49%,#fff0c8 50%,#a36c41 51%,currentColor 54%) 100% center/300% 100% no-repeat;
+   background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent;
+   text-shadow:none;filter:drop-shadow(0 0 2px #fffaf4);
+   display:inline-block;animation:glint 6.4s ease-in-out .75s infinite
+  }
+  @keyframes glint{0%{background-position:100% center}30%,100%{background-position:0% center}}
+ }
+}
