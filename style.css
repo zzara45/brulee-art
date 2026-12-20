@@ -341,7 +341,7 @@ footer:before{background-position:bottom;mask-image:linear-gradient(transparent,
  #notes .photo{aspect-ratio:1.48}
  #notes p{padding-left:1em}
  .scene{padding:36px 6vw}
- .scene .relief,.scene:nth-of-type(even) .relief{width:132%;margin-left:-16%;order:0;aspect-ratio:1.16}
+ .scene .relief,.scene:nth-of-type(even) .relief{width:106%;margin-left:-3%;order:0;aspect-ratio:1.32}
  .copy h2{font-size:clamp(42px,11vw,70px)}
  .films,.photos{grid-template-columns:1fr}
  .films button:first-child,.films button:last-child,.photos button:first-child{grid-column:1/-1;width:100%}
@@ -390,19 +390,35 @@ img[aria-haspopup=dialog]:focus-visible,.photo:focus-visible{filter:brightness(.
 }
 @media(max-width:760px){
  #album .spread{padding:0;gap:4vw}
- #album #mainPic{width:118%;margin-left:-9%;aspect-ratio:1.23}
+ #album #mainPic{width:98%;margin-inline:auto;aspect-ratio:1.36}
  #notes{gap:6vw}
  #notes>div{grid-template-columns:1fr;gap:0}
- #album #notes .photo{width:110%;margin-left:-5%;aspect-ratio:1.62;transform:none}
+ #album #notes .photo{width:84%;margin-inline:auto;aspect-ratio:1.62;transform:none}
  #notes p{padding:.35em 0;text-align:center;font-size:clamp(17px,4vw,25px)}
  #notes em{font-size:1.64em}
  #notes p:after{display:none}
  #album .tabs{margin-top:8vw}
- #agency figure img,#servicePhoto{width:131%;margin-left:-15.5%;height:auto;max-height:none;aspect-ratio:1.16}
+ #agency figure img,#servicePhoto{width:100%;margin-inline:auto;height:auto;max-height:none;aspect-ratio:1.32}
  #agency figcaption{margin-top:.1em}
- .invitation{width:129%;margin-left:-14.5%;aspect-ratio:1.25}
- .photos,.films{margin-inline:-10vw;row-gap:5vw}
+ .invitation{width:100%;margin-inline:auto;aspect-ratio:1.4}
+ .photos,.films{margin-inline:0;row-gap:5vw}
+ #album .photo,.relief img{mask-size:100% 100%}
  .photos button{aspect-ratio:1.22}
  .films .relief{aspect-ratio:.96}
  .films button{font-size:clamp(24px,6vw,36px)}
+}
+@media(max-width:760px) and (max-aspect-ratio:11/10){
+ .cake img{
+  inset:calc(65px + 1svh) 0 auto;
+  margin-inline:auto;
+  width:min(94vw,48svh);
+  height:min(86vw,calc(46svh - 65px));
+  object-position:100% center;
+  mask:url(assets/relief.svg) center/100% 100% no-repeat
+ }
+ .cake>div{top:71%}
+ .cake h2{font-size:min(9vw,5.25svh)}
+}
+@media(max-width:980px) and (min-aspect-ratio:11/10) and (max-height:500px){
+ .cake img{inset:15% 2% auto auto;width:min(55%,102svh);height:70%;object-position:right center;mask:url(assets/relief.svg) center/100% 100% no-repeat}
 }
