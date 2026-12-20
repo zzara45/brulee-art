@@ -1,5 +1,5 @@
 const $=s=>document.querySelector(s), all=s=>[...document.querySelectorAll(s)]
-const video=$('video'),hero=$('.hero'),cake=$('.cake'),home=$('#home'),stage=$('.stage'),header=$('header'),menu=$('#menu')
+const video=$('video'),hero=$('.hero'),cake=$('.cake'),stage=$('.stage'),header=$('header'),menu=$('#menu')
 const reduced=matchMedia('(prefers-reduced-motion: reduce)'),portrait=matchMedia('(max-aspect-ratio:11/10)')
 const clamp=t=>Math.max(0,Math.min(1,t)),ease=t=>clamp(t)**2*(3-2*clamp(t))
 let freeze=reduced.matches,manual=false,pausedAway=false,progress=0,painted=-1,stamp=0,wind=0
@@ -30,7 +30,7 @@ menu.onclick=()=>menu.setAttribute('aria-expanded',menu.getAttribute('aria-expan
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeNav()})
 document.addEventListener('click',e=>{if(!header.contains(e.target))closeNav()})
 function jump(id){
- const y=id==='#events'?stage.offsetHeight*1.1:id==='#home'?0:id==='#album'?home.offsetHeight-stage.offsetHeight:$(id).getBoundingClientRect().top+scrollY-header.offsetHeight
+ const y=id==='#events'?stage.offsetHeight*1.1:id==='#home'?0:id==='#album'?$('#fold').getBoundingClientRect().top+scrollY:$(id).getBoundingClientRect().top+scrollY-header.offsetHeight
  scrollTo({top:y,behavior:reduced.matches?'instant':'smooth'})
 }
 all('a[href^="#"]').forEach(a=>a.onclick=e=>{
@@ -101,40 +101,33 @@ for(let x=0;x<W;x++){
   pix[4*i]=v+6;pix[4*i+1]=v;pix[4*i+2]=v-6
  }
 }
+// Keep the translucent train inside the opening scene. The album scrolls normally.
+let fadeTimer
 function transition(t){
  if(t===painted)return
  painted=t
- progress=t
- const next=t>1
- if(next)t-=1
- let f=(t-.14)*2.12-.25
- const spread=$('#album')
- const target=next?spread:cake
- if(next)cake.style.clipPath='none'
- else spread.style.clipPath='inset(100% 0 0)'
- if(reduced.matches){target.style.opacity=ease((t-.3)*2);if(next)cake.style.opacity=1;spread.style.clipPath=next?'none':'inset(100% 0 0)'}
- else{
-  let path=[]
-  for(let i=0;i<=80;i++){
-   let x=i/80
-   path.push((x*100)+'% '+(100*(1.015-f+.203*x+.057*sin(x*7.2)+.04*sin(x*5.76+.7)))+'%')
-  }
-  target.style.clipPath=f>=1.45?'none':'polygon(0 100%,'+path.join(',')+',100% 100%)'
-  paint.hidden=t<.115||t>.94
-  if(!paint.hidden){
-   for(let i=0;i<F.length;i++)pix[4*i+3]=255*clamp((.36-Math.abs(f-F[i]))*17)*clamp((t-.115)*12)*clamp((.94-t)*14)
-   pc.putImageData(d,0,0)
-  }
- }
- cake.style.visibility=t>.14||next?'visible':'hidden'
- hero.inert=progress>.5;cake.inert=progress<=.65||progress>1.5;spread.inert=progress<1.8
- cake.style.setProperty('--progress',ease((progress-.7)/.3)*100+'%')
+ const still=reduced.matches
+ const reveal=ease((t-.18)/.68)
+ cake.style.opacity=still?reveal:1
+ cake.style.visibility=t<=.18?'hidden':'visible'
+ cake.style.maskImage=still||reveal===1?'none':
+  `linear-gradient(171deg,transparent ${116*reveal-16}%,black ${116*reveal}%)`
+ paint.hidden=still||t<=.17||t>=.88
+ clearTimeout(fadeTimer)
+ if(!paint.hidden){
+  const f=(t-.14)*2.12-.25
+  const strength=33*ease((t-.17)/.15)*ease((.88-t)/.15)
+  for(let i=0;i<F.length;i++)pix[4*i+3]=strength*ease(1-Math.abs(f-F[i])/.31)
+  pc.putImageData(d,0,0)
+  paint.style.opacity=1
+  fadeTimer=setTimeout(()=>{paint.style.opacity=0},100)
+ }else paint.style.opacity=0
+ hero.inert=t>.5
+ cake.inert=t<=.65
+ cake.style.setProperty('--progress',ease((t-.7)/.3)*100+'%')
 }
-document.body.append(paint)
 function onScroll(){
- const travel=home.offsetHeight-stage.offsetHeight
- progress=2*clamp(scrollY/travel)
- $('#album').style.transform='translateY('+Math.min(0,scrollY-travel)+'px)'
+ progress=clamp(scrollY/(stage.offsetHeight*1.1))
  transition(progress)
  if(progress>.9&&!video.paused){video.pause();pausedAway=true}
  else if(progress<.8&&pausedAway&&!manual){pausedAway=false;play()}
@@ -199,7 +192,7 @@ $('#mainPic').onclick=()=>openPic(0)
 $('.close').onclick=()=>dialog.close()
 $('.next').onclick=()=>openPic(slide+1)
 $('.prev').onclick=()=>openPic(slide-1)
-dialog.onclose=()=>scrollTo(0,Math.max(home.offsetHeight-stage.offsetHeight,Number(dialog.dataset.y)))
+dialog.onclose=()=>scrollTo(0,Number(dialog.dataset.y))
 dialog.onkeydown=e=>{if(e.key==='ArrowRight')openPic(slide+1);if(e.key==='ArrowLeft')openPic(slide-1)}
 dialog.onclick=e=>{if(e.target===dialog)dialog.close()}
 all('#services details').forEach(el=>el.ontoggle=()=>{

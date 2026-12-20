@@ -21,7 +21,7 @@ header:has(#menu[aria-expanded=true]){background:var(--paper)}
 body.intro header{background:none;pointer-events:none}
 body.intro header>:not(.brand),body.intro .foot{opacity:0}
 header>:not(.brand),.foot{transition:opacity .5s}
-#home{height:223svh}
+#home{height:216svh}
 .stage{height:100svh;min-height:380px;position:sticky;top:0;isolation:isolate;overflow:hidden}
 .hero,.cake,#paint,.hero video,.cake img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .hero video{object-position:77% center}
@@ -150,10 +150,9 @@ dialog button{position:absolute;border-radius:50%;background:#fffaf2;width:40px;
 #pause{min-height:44px}
 #fold{position:relative;z-index:2;pointer-events:none}
 #album{pointer-events:auto}
-#home{height:320svh}
-#fold{margin-top:-100svh}
+#fold{margin-top:-6svh;mask-image:linear-gradient(transparent,black 6svh)}
 #album{padding-top:max(90px,7vw)}
-#paint{position:fixed;z-index:4;width:100%;height:100%;inset:0}
+#paint{transition:opacity .32s ease-out}
 @media(min-aspect-ratio:11/10) and (max-aspect-ratio:7/5){
  .cake>div:before{content:"";position:absolute;inset:-22% -15% -22% -30%;background:radial-gradient(ellipse,#fff9f2ee,#fff9f2aa 48%,transparent 71%);z-index:-1}
 }
