@@ -1,6 +1,6 @@
-@font-face{font-family:Art;src:url(assets/c.ttf);font-weight:300 700;font-display:swap}
-@font-face{font-family:Art;src:url(assets/cormorant.ttf);font-weight:300 700;font-style:italic;font-display:swap}
-@font-face{font-family:Hand;src:url(assets/greatvibes.ttf);font-display:swap}
+@font-face{font-family:Art;src:url(assets/c.woff2);font-weight:300 700;font-display:swap}
+@font-face{font-family:Art;src:url(assets/cormorant.woff2);font-weight:300 700;font-style:italic;font-display:swap}
+@font-face{font-family:Hand;src:url(assets/greatvibes.woff2);font-display:swap}
 *{box-sizing:border-box}
 :root{--ink:#392a26;--rose:#924f46;--line:#76452e42;--paper:#fcf7f1;--space:clamp(20px,5vw,110px);scroll-padding-top:72px}
 body{margin:0;color:var(--ink);background:var(--paper);font:clamp(15px,1.18vw,21px)/1.56 Arial,sans-serif}
@@ -24,7 +24,8 @@ header>:not(.brand),.foot{transition:opacity .5s}
 #home{height:216svh}
 .stage{height:100svh;min-height:380px;position:sticky;top:0;isolation:isolate;overflow:hidden}
 .hero,.cake,#paint,.hero video,.cake img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.hero video{object-position:77% center}
+.hero video{object-position:77% center;transition:opacity .42s}
+.hero:not(.painted) video{opacity:0}
 .hero{background:#f9f2eb}
 .foot:before{content:'';position:absolute;z-index:-1;pointer-events:none}
 .foot{position:absolute;bottom:0;left:0;right:0;display:flex;justify-content:space-between;padding:2vw 4vw;font-size:14px;isolation:isolate}
@@ -175,13 +176,14 @@ body.intro .foot{pointer-events:none;visibility:hidden}
  .cake{background:#fffaf4}
 }
 /* Opening title and return to the canvas */
-.hero{background:var(--paper) url(assets/impasto.webp) center/cover}
+.hero:before{content:'';position:absolute;inset:0;background:url(assets/canvas.webp) center/cover;opacity:0;transition:opacity .42s}
+.hero.textured:before{opacity:1}
 header>.under{margin-left:auto}
 .brand{left:10%}
 @media(max-width:395px){#menu{left:44%}}
 .hero{isolation:isolate}
-.cake{isolation:isolate;background:#faf5ee url(assets/impasto.webp) center/cover}
-.cake:before{content:"";position:absolute;inset:0;background:url(assets/impasto.webp) right bottom/cover}
+.cake{isolation:isolate;background:#faf5ee url(assets/canvas.webp) center/cover}
+.cake:before{content:"";position:absolute;inset:0;background:url(assets/canvas.webp) right bottom/cover}
 @media(min-aspect-ratio:11/10){.cake img{mask-image:linear-gradient(100deg,transparent 0%,#0004 19%,black 34%)}}
 .cake>div:before{content:"";position:absolute;inset:-12% -25%;background:radial-gradient(ellipse,#fff9f0cf,transparent 71%);z-index:-1;pointer-events:none}
 .cake>div{isolation:isolate}
@@ -206,10 +208,10 @@ header>.under{margin-left:auto}
  .words:before{inset:-150% -58%}
 }
 /* Album */
-body,#album,#agency,#services,#faq,#contact,footer{background:var(--paper) url(assets/impasto.webp) center/cover}
-#album{background:linear-gradient(transparent 92%,#f8efe7),url(assets/impasto.webp) center/cover;position:relative;padding:clamp(76px,6.6vw,120px) max(3.5vw,(100vw - 1600px)/2) 5vw;isolation:isolate}
-#album:before,#album:after{content:'';position:absolute;z-index:-1;background:url(assets/album.webp) left top/100% auto no-repeat;pointer-events:none}
-#album:before{top:0;left:0;width:min(100%,1650px);aspect-ratio:1672/941;mask-image:radial-gradient(ellipse 20% 25% at top left,black 72%,transparent)}
+body,#album,#agency,#services,#faq,#contact,footer{background:var(--paper) url(assets/canvas.webp) center/cover}
+#album{background:linear-gradient(transparent 92%,#f8efe7),url(assets/canvas.webp) center/cover;position:relative;padding:clamp(76px,6.6vw,120px) max(3.5vw,(100vw - 1600px)/2) 5vw;isolation:isolate}
+#album.ready:before{content:'';position:absolute;z-index:-1;background:url(assets/album.webp) left top/100% auto no-repeat;pointer-events:none}
+#album.ready:before{top:0;left:0;width:min(100%,1650px);aspect-ratio:1672/941;mask-image:radial-gradient(ellipse 20% 25% at top left,black 72%,transparent)}
 #album:after{right:0;bottom:2%;width:min(97%,1600px);aspect-ratio:1672/941;background-position:right bottom;mask-image:radial-gradient(ellipse 20% 15% at bottom right,black 69%,transparent)}
 #album h2{font-size:clamp(25px,3.4vw,62px);letter-spacing:.18em}
 .script{font-size:clamp(48px,6.5vw,110px);line-height:.96}
@@ -230,7 +232,7 @@ body,#album,#agency,#services,#faq,#contact,footer{background:var(--paper) url(a
 /* Painted edges */
 #agency,#services,#faq,#contact,footer{isolation:isolate;background:none}
 body{background:#f8efe7}
-#agency:before,#services:before,#faq:before,#contact:before,footer:before{content:'';position:absolute;inset:0;z-index:-1;background:url(assets/impasto.webp) center/cover;mask-image:linear-gradient(transparent,black 10%,black 90%,transparent);pointer-events:none}
+#agency:before,#services:before,#faq:before,#contact:before,footer:before{content:'';position:absolute;inset:0;z-index:-1;background:url(assets/canvas.webp) center/cover;mask-image:linear-gradient(transparent,black 10%,black 90%,transparent);pointer-events:none}
 #agency:before,#faq:before{transform:scale(-1)}
 #services:before,#contact:before{transform:scaleX(-1)}
 #agency>div,#services>div,#faq,#contact>div{position:relative}
@@ -243,7 +245,7 @@ figcaption{margin:-3% 0 0;text-shadow:0 1px 6px #fff}
 #servicePhoto{margin-left:-13%;transform:rotate(3deg)}
 #faq{max-width:none;padding:8vw max(14vw,(100vw - 1000px)/2)}
 #faq:after{content:'';position:absolute;inset:0;background:radial-gradient(ellipse,#fcf7f1f7 30%,#fcf7f1a8 53%,transparent 75%);z-index:-1}
-form{background:linear-gradient(#fffaf4cf,#fffaf4e8),url(assets/impasto.webp) center/cover;padding:clamp(20px,3vw,60px);box-shadow:0 12px 26px #6a402325;transform:rotate(1deg)}
+form{background:linear-gradient(#fffaf4cf,#fffaf4e8),url(assets/canvas.webp) center/cover;padding:clamp(20px,3vw,60px);box-shadow:0 12px 26px #6a402325;transform:rotate(1deg)}
 footer:before{background-position:bottom;mask-image:linear-gradient(transparent,black)}
 @media(max-width:760px){
  #album{padding-inline:5vw;padding-bottom:50px}
@@ -254,7 +256,7 @@ footer:before{background-position:bottom;mask-image:linear-gradient(transparent,
  #notes>div{grid-template-columns:1fr 1.1fr}
  #notes p:after{top:8%;width:29%;left:-20%}
  .tabs{margin:28px auto 10px}
- #album:before{width:140%}
+ #album.ready:before{width:140%}
  #album{overflow:clip;padding-top:clamp(100px,9vw,162px)}
  #faq{padding:50px 7vw}
  #servicePhoto,figure img{width:110%;margin-left:-5%}
@@ -290,7 +292,7 @@ footer:before{background-position:bottom;mask-image:linear-gradient(transparent,
 #album .tabs{margin-top:1.5rem}
 .scene,.inner main{position:relative;z-index:2;isolation:isolate;overflow:clip}
 .scene{display:grid;grid-template-columns:1.43fr 1fr;align-items:center;gap:2%;padding:5vw max(5vw,(100vw - 1580px)/2)}
-.scene:before,.inner main:before{content:"";position:absolute;inset:0;z-index:-2;background:url(assets/impasto.webp) center/cover;mask-image:linear-gradient(transparent,black 12%,black 89%,transparent)}
+.scene:before,.inner main:before{content:"";position:absolute;inset:0;z-index:-2;background:url(assets/canvas.webp) center/cover;mask-image:linear-gradient(transparent,black 12%,black 89%,transparent)}
 .scene:nth-of-type(even){grid-template-columns:1fr 1.43fr}
 .scene:nth-of-type(even):before{transform:scaleX(-1)}
 .scene:nth-of-type(even) .relief{order:2;margin-left:0}
@@ -443,4 +445,12 @@ header .brand img{
   }
   @keyframes glint{0%{background-position:100% center}30%,100%{background-position:0% center}}
  }
+}
+
+/* Keep the initial title in place while the deferred scripts arrive. */
+body.intro .brand:not([style]){left:50%;top:46svh;width:min(47vw,92svh)}
+body.intro .words:not([style]){top:calc(46svh + min(11.045vw,21.62svh))}
+@media(max-aspect-ratio:11/10){
+ body.intro .brand:not([style]){width:min(80vw,51svh)}
+ body.intro .words:not([style]){top:calc(46svh + min(18.8vw,11.985svh))}
 }

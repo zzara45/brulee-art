@@ -8,7 +8,7 @@ function controls(){
 }
 function play(){
  freeze=false
- video.play().catch(()=>{manual=true;freeze=true;controls();intro()})
+ video.play().catch(error=>{if(error.name==='AbortError')return;manual=true;freeze=true;controls();intro()})
 }
 $('#pause').onclick=()=>{
  if(video.ended){
@@ -23,7 +23,18 @@ video.onseeked=()=>intro()
 video.onplaying=video.onpause=controls
 video.onended=()=>{controls();intro()}
 let start=performance.now()
-if(!freeze)setTimeout(()=>{if(!manual&&progress<.9)play();else pausedAway=true},1800)
+const canvasTexture=new Image()
+canvasTexture.src='assets/canvas.webp'
+canvasTexture.decode().catch(()=>{}).then(()=>hero.classList.add('textured'))
+const cover=new Image()
+cover.src=video.poster
+cover.decode().catch(()=>{}).then(()=>hero.classList.add('painted'))
+video.addEventListener('playing',()=>hero.classList.add('painted'),{once:true})
+// Give the poster and logo priority over downloading the film.
+if(!freeze)setTimeout(()=>{
+ if(manual||progress>=.9){pausedAway=true;return}
+ play()
+},1800)
 controls()
 function closeNav(){menu.setAttribute('aria-expanded','false')}
 menu.onclick=()=>menu.setAttribute('aria-expanded',menu.getAttribute('aria-expanded')!=='true')
@@ -89,18 +100,26 @@ function typeLine(){
 }
 typeLine()
 const paint=$('#paint'),pc=paint.getContext('2d')
-const W=720,H=405,sin=Math.sin,rnd=i=>Math.abs(sin(i*234.7+1)*73456.65)%1
+const W=360,H=203,sin=Math.sin,rnd=i=>Math.abs(sin(i*234.7+1)*73456.65)%1
 paint.width=W;paint.height=H
 const d=pc.createImageData(W,H),pix=d.data,F=new Float32Array(W*H)
-for(let x=0;x<W;x++){
+let paintReady=false
+function preparePaint(){
+ if(paintReady)return
+ paintReady=true
+ for(let col=0;col<W;col++){
+ const x=col*2
  const curve=43*sin(x*.01)+19*sin(x*.008+.7)+9*sin(x*.023+3)
- for(let y=0;y<H;y++){
-  let i=y*W+x,u=y+curve+sin(x*.01+y*.021)*14-x*.23,j=Math.floor(u/122),s=u-j*122,m=j%2==0?x:W-x
+ for(let row=0;row<H;row++){
+  const y=row*2
+  let i=row*W+col,u=y+curve+sin(x*.01+y*.021)*14-x*.23,j=Math.floor(u/122),s=u-j*122,m=j%2==0?col:W-col
   F[i]=1-(u+250)/810+.06*sin(s*.048+x*.004)+.031*sin(s*.15)+.018*rnd(Math.floor(u*1.3))+.047*m/W
   let v=241+sin(u*2)+sin(u*.52)*1.5+sin(.12*u)*3+16*Math.exp(-s*.22)-29*Math.exp((s-122)*.15)+rnd(i)*7
   pix[4*i]=v+6;pix[4*i+1]=v;pix[4*i+2]=v-6
  }
 }
+}
+if(!reduced.matches && 'requestIdleCallback' in window)requestIdleCallback(preparePaint)
 // Keep the translucent train inside the opening scene. The album scrolls normally.
 let fadeTimer
 function transition(t){
@@ -118,6 +137,7 @@ function transition(t){
  paint.hidden=still||t<=.17||t>=.88
  clearTimeout(fadeTimer)
  if(!paint.hidden){
+  preparePaint()
   const f=(t-.14)*2.12-.25
   const strength=33*ease((t-.17)/.15)*ease((.88-t)/.15)
   for(let i=0;i<F.length;i++)pix[4*i+3]=strength*ease(1-Math.abs(f-F[i])/.31)
@@ -164,7 +184,14 @@ const dialog=$('dialog'),tabs=all('.tabs button')
 let current,slide
 function setPhoto(el,i){
  const [file,label]=current.images[i]
- el.src='assets/'+file+'.webp';el.alt=label
+ const url='assets/'+file+'.webp'
+ if(file==='album'&&!$('#album').classList.contains('ready')&&!el.closest('dialog')){
+  el.dataset.pending=url
+ }else{
+  delete el.dataset.pending
+  el.src=url
+ }
+ el.alt=label
  el.parentElement.dataset.crop=file==='album'?i:''
 }
 function openPic(i){
@@ -191,6 +218,22 @@ function choose(index){
 }
 tabs.forEach((b,i)=>b.onclick=()=>choose(i))
 choose(1)
+function loadAlbum(){
+ const album=$('#album')
+ album.classList.add('ready')
+ album.querySelectorAll('img[data-pending]').forEach(img=>{
+  img.src=img.dataset.pending
+  delete img.dataset.pending
+ })
+}
+// Warm the album after playback starts or as soon as the visitor scrolls.
+video.addEventListener('playing',loadAlbum,{once:true})
+if('IntersectionObserver' in window){
+ const upcoming=new IntersectionObserver(([entry])=>{
+  if(entry.isIntersecting){loadAlbum();upcoming.disconnect()}
+ },{rootMargin:'0px 0px '+Math.round(innerHeight*.95)+'px'})
+ upcoming.observe($('#album'))
+}else loadAlbum()
 $('#mainPic').onclick=()=>openPic(0)
 $('.close').onclick=()=>dialog.close()
 $('.next').onclick=()=>openPic(slide+1)
