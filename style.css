@@ -93,7 +93,7 @@ dialog::backdrop{background:#251a18c9}
 dialog img{max-height:73svh;max-width:min(86vw,1300px);margin:auto}
 dialog p{text-align:center;padding:15px 46px 8px}
 dialog button{position:absolute;border-radius:50%;background:#fffaf2;width:40px;height:40px;font-size:25px;line-height:1;bottom:9px}
-.close{right:18px;top:18px}.prev{left:10px}.next{right:10px}
+.close{right:18px;top:18px;z-index:2}.prev{left:10px}.next{right:10px}
 @media(max-width:980px){
  #menu{display:flex;align-items:center;gap:8px;position:absolute;left:50%;transform:translateX(-50%);padding:10px;font-size:0}
  #menu i{height:9px;width:25px;border-block:1px solid}
