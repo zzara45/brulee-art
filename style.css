@@ -48,11 +48,10 @@ header>:not(.brand),.foot{transition:opacity .5s}
 .tabs button{border-bottom:1px solid transparent;padding:8px 0}
 .tabs [aria-pressed=true]{color:var(--rose);border-color:currentColor}
 .spread{display:grid;grid-template-columns:1.19fr 1fr;gap:4%;align-items:center}
-.photo{position:relative;display:block;padding:clamp(5px,.8vw,15px);background:#fffdfa;box-shadow:0 6px 14px #6347322b,0 1px 2px #63473230;transform:rotate(-3deg);transition:transform .5s;width:100%}
+.photo{position:relative;display:block;padding:clamp(5px,.8vw,15px);transform:rotate(-3deg);transition:transform .5s;width:100%}
 .photo:hover{transform:rotate(0) scale(1.02);z-index:2}
 .photo img{width:100%;height:100%;object-fit:cover}
 #mainPic{aspect-ratio:1.38}
-.photo:before{content:'';position:absolute;left:39%;top:-4%;width:23%;height:10%;transform:rotate(6deg);background:#e2d5c4a6;clip-path:polygon(2% 0,100% 1%,98% 17%,100% 35%,97% 53%,100% 80%,98% 100%,0 100%,3% 70%,0 40%)}
 #notes{display:grid;gap:12px}
 #notes>div{display:grid;grid-template-columns:1fr .95fr;align-items:center;gap:7%}
 #notes .photo{aspect-ratio:1.65;transform:rotate(2deg);padding:6px}
@@ -136,7 +135,7 @@ dialog button{position:absolute;border-radius:50%;background:#fffaf2;width:40px;
  .stage{min-height:300px}header{height:54px}.foot{padding:0 4vw}.cake .caps{margin-bottom:5px}.rule{height:4vh;margin:7px}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
-:is(.photo,.viewer)[data-crop]:not([data-crop=""]){overflow:hidden;border:7px solid #fffdfa;padding:0!important}
+:is(.photo,.viewer)[data-crop]:not([data-crop=""]){overflow:hidden;padding:0!important}
 :is(.photo,.viewer)[data-crop]:not([data-crop=""]) img{position:absolute;max-width:none;transform-origin:50% 50%}
 :is(.photo,.viewer)[data-crop="0"] img{width:218%;height:187%;left:-13%;top:-43%;transform:rotate(3.6deg);object-fit:fill}
 :is(.photo,.viewer)[data-crop]:not([data-crop=""]):not([data-crop="0"]) img{width:560%;height:576%;left:-316%;object-fit:fill}
@@ -166,7 +165,6 @@ dialog button{position:absolute;border-radius:50%;background:#fffaf2;width:40px;
 html{overflow-anchor:none}
 body:has(dialog[open]){overflow:hidden}
 .photo img{position:absolute;inset:0}
-.photo{padding:0!important;border:7px solid #fffdfa}
 :is(.photo,.viewer)[data-crop]:not([data-crop=""]) img{bottom:auto;right:auto}
 body.intro .foot{pointer-events:none;visibility:hidden}
 @media(min-aspect-ratio: 19/10){
@@ -223,8 +221,6 @@ body,#album,#agency,#services,#faq,#contact,footer{background:var(--paper) url(a
 #notes>div{grid-template-columns:1.05fr 1fr;gap:6%}
 #notes p{isolation:isolate;background:none;box-shadow:none;padding:1.15em .55em 1.15em 1.48em;font:500 clamp(13px,1.42vw,25px)/1.09 Art;filter:drop-shadow(1px 6px 4px #56381945)}
 #notes em{font-size:1.75em;color:#573f37;margin-bottom:.07em}
-#notes p:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(#fff9f2a6,#fffbf6b8),url(assets/impasto.webp) 12% 25%/190%;clip-path:var(--tear);transform:rotate(-2deg)}
-#notes>div:nth-child(2) p:before{transform:rotate(2deg) scaleX(-1)}
 #notes p:after{content:"";position:absolute;left:-24%;top:16%;width:35%;aspect-ratio:2;background:url(assets/arrow.svg) center/contain no-repeat;filter:drop-shadow(0 1px white)}
 .tabs{margin:3.3vw auto .7em}
 .albumAsk{margin-top:0}
@@ -266,9 +262,106 @@ footer:before{background-position:bottom;mask-image:linear-gradient(transparent,
  #agency,#services,#contact{gap:28px;padding-block:50px}
  form{transform:none}
 }
-:root{--tear:polygon(0.0% 0.2%,1.0% 1.2%,2.1% 0.5%,3.1% 1.5%,4.2% 1.6%,5.2% 0.0%,6.2% 0.0%,7.3% 2.8%,8.3% 0.3%,9.4% 0.2%,10.4% 4.0%,11.5% 0.9%,12.5% 2.8%,13.5% 0.9%,14.6% 1.6%,15.6% 0.1%,16.7% 1.6%,17.7% 3.0%,18.8% 1.1%,19.8% 2.2%,20.8% 1.8%,21.9% 0.0%,22.9% 2.3%,24.0% 1.4%,25.0% 0.4%,26.0% 0.0%,27.1% 3.0%,28.1% 0.9%,29.2% 2.1%,30.2% 3.1%,31.2% 2.0%,32.3% 3.4%,33.3% 0.6%,34.4% 2.6%,35.4% 0.8%,36.5% 3.5%,37.5% 3.1%,38.5% 0.0%,39.6% 0.1%,40.6% 0.2%,41.7% 3.7%,42.7% 0.8%,43.8% 1.6%,44.8% 0.4%,45.8% 1.0%,46.9% 0.6%,47.9% 0.5%,49.0% 1.4%,50.0% 1.4%,51.0% 3.3%,52.1% 1.9%,53.1% 3.5%,54.2% 2.9%,55.2% 3.9%,56.2% 1.8%,57.3% 0.1%,58.3% 3.0%,59.4% 3.7%,60.4% 3.3%,61.5% 1.3%,62.5% 2.0%,63.5% 0.2%,64.6% 2.8%,65.6% 1.3%,66.7% 0.3%,67.7% 0.0%,68.8% 2.9%,69.8% 3.9%,70.8% 0.0%,71.9% 2.6%,72.9% 0.7%,74.0% 0.1%,75.0% 0.3%,76.0% 2.4%,77.1% 3.0%,78.1% 0.0%,79.2% 1.5%,80.2% 0.0%,81.2% 2.1%,82.3% 0.4%,83.3% 3.1%,84.4% 3.8%,85.4% 1.0%,86.5% 4.0%,87.5% 0.4%,88.5% 0.0%,89.6% 1.4%,90.6% 0.0%,91.7% 0.2%,92.7% 0.7%,93.8% 1.5%,94.8% 0.1%,95.8% 0.0%,96.9% 3.0%,97.9% 0.4%,99.0% 3.7%,98.6% 0.0%,99.7% 2.8%,99.6% 5.6%,99.5% 8.3%,99.3% 11.1%,99.4% 13.9%,99.4% 16.7%,99.3% 19.4%,98.4% 22.2%,99.5% 25.0%,99.7% 27.8%,99.1% 30.6%,99.9% 33.3%,99.8% 36.1%,98.3% 38.9%,99.5% 41.7%,99.5% 44.4%,100.0% 47.2%,99.7% 50.0%,99.4% 52.8%,100.0% 55.6%,99.3% 58.3%,99.3% 61.1%,100.0% 63.9%,99.3% 66.7%,99.6% 69.4%,99.2% 72.2%,99.8% 75.0%,99.1% 77.8%,99.0% 80.6%,100.0% 83.3%,100.0% 86.1%,99.2% 88.9%,98.3% 91.7%,99.9% 94.4%,99.6% 97.2%,100.0% 97.5%,99.1% 99.3%,98.1% 99.1%,97.2% 99.3%,96.3% 99.0%,95.4% 97.5%,94.4% 99.4%,93.5% 99.0%,92.6% 95.8%,91.7% 100.0%,90.7% 97.7%,89.8% 96.2%,88.9% 99.3%,88.0% 99.7%,87.0% 95.5%,86.1% 99.6%,85.2% 99.8%,84.3% 98.7%,83.3% 96.6%,82.4% 99.9%,81.5% 99.3%,80.6% 99.2%,79.6% 95.1%,78.7% 98.7%,77.8% 94.9%,76.9% 99.8%,75.9% 99.2%,75.0% 97.0%,74.1% 94.5%,73.1% 98.6%,72.2% 99.6%,71.3% 99.9%,70.4% 98.0%,69.4% 99.7%,68.5% 95.4%,67.6% 95.1%,66.7% 99.8%,65.7% 99.5%,64.8% 95.4%,63.9% 97.1%,63.0% 95.4%,62.0% 99.2%,61.1% 99.9%,60.2% 99.4%,59.3% 95.6%,58.3% 99.5%,57.4% 99.2%,56.5% 98.8%,55.6% 98.8%,54.6% 98.8%,53.7% 94.1%,52.8% 99.8%,51.9% 100.0%,50.9% 93.8%,50.0% 94.6%,49.1% 93.2%,48.1% 98.7%,47.2% 93.7%,46.3% 94.0%,45.4% 99.7%,44.4% 96.1%,43.5% 95.1%,42.6% 96.9%,41.7% 98.1%,40.7% 99.4%,39.8% 99.2%,38.9% 99.6%,38.0% 100.0%,37.0% 97.6%,36.1% 99.4%,35.2% 95.4%,34.3% 100.0%,33.3% 94.3%,32.4% 96.6%,31.5% 94.0%,30.6% 94.4%,29.6% 94.3%,28.7% 97.7%,27.8% 100.0%,26.9% 96.1%,25.9% 99.8%,25.0% 99.4%,24.1% 96.9%,23.1% 98.1%,22.2% 98.8%,21.3% 93.8%,20.4% 97.4%,19.4% 99.2%,18.5% 99.6%,17.6% 94.8%,16.7% 98.4%,15.7% 95.7%,14.8% 99.1%,13.9% 99.7%,13.0% 98.0%,12.0% 95.3%,11.1% 99.8%,10.2% 95.6%,9.3% 94.1%,8.3% 95.5%,7.4% 95.3%,6.5% 100.0%,5.6% 97.2%,4.6% 94.8%,3.7% 100.0%,2.8% 99.5%,1.9% 99.5%,0.9% 98.1%,0.4% 100.0%,0.4% 97.2%,1.2% 94.4%,0.0% 91.7%,0.0% 88.9%,0.0% 86.1%,0.0% 83.3%,0.0% 80.6%,1.9% 77.8%,1.5% 75.0%,0.0% 72.2%,0.5% 69.4%,0.2% 66.7%,0.2% 63.9%,0.2% 61.1%,0.8% 58.3%,0.7% 55.6%,0.3% 52.8%,0.1% 50.0%,0.2% 47.2%,0.0% 44.4%,0.6% 41.7%,1.0% 38.9%,0.3% 36.1%,0.0% 33.3%,0.1% 30.6%,0.3% 27.8%,0.7% 25.0%,1.2% 22.2%,0.3% 19.4%,1.3% 16.7%,0.8% 13.9%,0.4% 11.1%,0.3% 8.3%,0.5% 5.6%,1.0% 2.8%)}
 
 #album .script span{position:absolute;width:.47em;left:109%;top:.32em;transform:rotate(15deg)}
 #album .script svg{display:block;width:100%}
 #album .script:after{left:135%}
 @media(max-width:540px){#album .script:after{width:7vw}}
+/* Photos revealed through raised paint */
+#links{white-space:nowrap;gap:2vw}
+#links [aria-current]{color:var(--rose);text-decoration:underline;text-underline-offset:6px}
+#links a:hover{text-decoration:underline;text-underline-offset:6px}
+#album .photo,.relief,.relief img,.scene{position:relative}
+#album .photo,.relief img{width:100%;height:100%;mask:url(assets/relief.svg) center/100% 100% no-repeat;object-fit:cover}
+#album .photo{padding:0;height:auto;transform:none;box-shadow:none;background:none;transition:scale .45s}
+#album .photo:hover{scale:1.04}
+#mainPic{aspect-ratio:1.25}
+#notes .photo{aspect-ratio:1.5}
+#album .spread{gap:0;grid-template-columns:1.18fr 1fr}
+#notes{gap:0}
+#notes>div{gap:2%;grid-template-columns:1.16fr 1fr}
+#notes p{padding:1em .2em 1em .8em;filter:none;text-shadow:0 1px 5px white}
+#notes p:before{content:'';position:absolute;inset:-25%;background:radial-gradient(ellipse,#fff9f3ea 15%,transparent 71%);z-index:-1}
+#notes p:after{top:13%;width:30%;left:-24%}
+.relief,.spread>div:first-child,#notes>div{filter:drop-shadow(-1px 2px 1px #fffdfa) drop-shadow(2px -2px 1px #fdf2e3) drop-shadow(-2px 3px 3px #71422055)}
+#notes>div:nth-child(2) .photo{transform:rotate(-4deg)}
+#notes>div:nth-child(3) .photo{transform:rotate(5deg)}
+#album:after{display:none}
+#album{padding-inline:max(2vw,(100vw - 1680px)/2)}
+#album .tabs{margin-top:1.5rem}
+.scene,.inner main{position:relative;z-index:2;isolation:isolate;overflow:clip}
+.scene{display:grid;grid-template-columns:1.2fr 1fr;align-items:center;gap:2%;padding:5vw max(5vw,(100vw - 1580px)/2)}
+.scene:before,.inner main:before{content:"";position:absolute;inset:0;z-index:-2;background:url(assets/impasto.webp) center/cover;mask-image:linear-gradient(transparent,black 12%,black 89%,transparent)}
+.scene:nth-of-type(even){grid-template-columns:1fr 1.2fr}
+.scene:nth-of-type(even):before{transform:scaleX(-1)}
+.scene:nth-of-type(even) .relief{order:2;margin-left:0}
+.scene .relief{width:117%;aspect-ratio:1.24;margin-left:-17%}
+.relief{display:block}
+.relief img{position:absolute;inset:0}
+.copy{position:relative;isolation:isolate;min-width:0;padding:2vw}
+.copy:before{content:"";position:absolute;z-index:-1;inset:-30% -18%;background:radial-gradient(ellipse,#fff9f3ed 10%,#fff9f3ad 45%,transparent 70%);pointer-events:none}
+.copy h2{font-size:clamp(45px,5.7vw,110px);text-wrap:balance}
+.copy>p:not(.caps){margin:1.5em 0;max-width:38em}
+.copy details{margin-bottom:1em}
+.fullBrief{display:block;width:fit-content;margin-top:1.5em}
+.inner header{background:linear-gradient(#fffbf6,#fffbf6d9 70%,transparent)}
+.inner .brand{top:50%;position:absolute;left:calc(4vw + clamp(55px,5vw,85px))}
+.inner main{padding-top:clamp(95px,10vw,160px)}
+.inner main:before{background-size:100% auto;mask-image:linear-gradient(black,transparent 90vh)}
+.pageTitle{text-align:center;font-size:clamp(45px,7vw,120px);padding:0 5vw 3vw;text-wrap:balance}
+.galleryNav,#films,#photos{text-align:center}
+.galleryNav{display:flex;justify-content:center;gap:5vw;padding:15px 0}
+#films,#photos{padding:4vw max(5vw,(100vw - 1440px)/2)}
+.films,.photos{display:grid;grid-template-columns:repeat(3,1fr);gap:2vw}
+.films button{font:italic 450 clamp(22px,2.6vw,52px) Art}
+.films button:first-child{grid-column:1/-1;width:90%;justify-self:center}
+.films .relief{aspect-ratio:.83}
+.films button:first-child .relief{aspect-ratio:2}
+.films i{display:grid;place-items:center;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);border:1px solid white;color:white;width:clamp(48px,5vw,80px);aspect-ratio:1;border-radius:50%;background:#341d1147;font:20px Arial}
+.photos{margin:4vw 0}
+.photos button{aspect-ratio:1.23}
+.photos button,.films .relief{transition:scale .45s}
+.photos button:hover,.films button:hover .relief{scale:1.04}
+.media iframe{border:0;display:block;width:min(88vw,126svh);aspect-ratio:16/9}
+.vertical iframe{width:min(80vw,42svh);aspect-ratio:9/16}
+.film .prev,.film .next{display:none}
+.media .close{top:4px;right:4px}
+.media p{font-size:14px}
+.media.film p{padding-inline:0}
+@media(max-width:980px){
+ #links{gap:.52em;max-height:80svh;overflow:auto}
+ #album .spread{grid-template-columns:1.1fr 1fr}
+ .scene{padding-inline:4vw}
+ .copy h2{font-size:5.8vw}
+}
+@media(max-width:760px){
+ #album .spread,.scene,.scene:nth-of-type(even){grid-template-columns:1fr;gap:12px}
+ #album .spread{padding:0 3vw}
+ #mainPic{aspect-ratio:1.42}
+ #notes>div{grid-template-columns:1fr 1fr}
+ #notes .photo{aspect-ratio:1.48}
+ #notes p{padding-left:1em}
+ .scene{padding:36px 6vw}
+ .scene .relief,.scene:nth-of-type(even) .relief{width:119%;margin-left:-13%;order:0;aspect-ratio:1.45}
+ .copy h2{font-size:clamp(42px,11vw,70px)}
+ .films,.photos{grid-template-columns:1fr 1fr}
+ .films button:first-child,.films button:last-child,.photos button:first-child{grid-column:1/-1;width:100%}
+ .films button:first-child .relief,.films button:last-child .relief,.photos button:first-child{aspect-ratio:1.5}
+ .films{row-gap:24px}
+ #films,#photos{padding:36px 4vw}
+ .inner main:before{background-size:auto 90vh}
+ .inner .brand{width:clamp(85px,23vw,110px);left:calc(4vw + clamp(42.5px,11.5vw,55px))}
+}
+#album{overflow:clip}
+.films i:before{content:'';border:9px solid transparent;border-left:15px solid white;margin-left:12px}
+.scene img[src$="birthday.webp"]{object-position:center 31%}
+.inner #petals{opacity:.57}
+.relief:has(img[src$="birthday.webp"]){aspect-ratio:1.04}
+#links a{padding-block:5px}
+@media(min-width:981px) and (max-width:1120px){#links{gap:1.25vw}}
+@media(prefers-reduced-motion:no-preference){
+ @supports(animation-timeline:view()){
+  .scene .relief,.photos button{animation:appear linear both;animation-timeline:view();animation-range:entry 0% entry 75%}
+  @keyframes appear{from{opacity:.1;transform:translateY(25px) scale(.96)}to{opacity:1;transform:none}}
+ }
+}
