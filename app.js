@@ -40,8 +40,45 @@ function closeNav(){menu.setAttribute('aria-expanded','false')}
 menu.onclick=()=>menu.setAttribute('aria-expanded',menu.getAttribute('aria-expanded')!=='true')
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeNav()})
 document.addEventListener('click',e=>{if(!header.contains(e.target))closeNav()})
+// Only the gesture that approaches the candles from above should pause here.
+function candleStop(){return stage.offsetHeight*.95}
+let lastWheel=-Infinity,landingUntil=0,touchFromAbove=false
+function endSwipe(){
+ touchFromAbove=false
+ document.documentElement.classList.remove('candle-swipe')
+}
+addEventListener('wheel',e=>{
+ if(touchFromAbove)endSwipe()
+ if(e.ctrlKey||e.metaKey||e.shiftKey||e.deltaY<=0||Math.abs(e.deltaX)>e.deltaY||
+    menu.getAttribute('aria-expanded')==='true'||document.querySelector('dialog[open]')){
+  landingUntil=0
+  return
+ }
+ const now=performance.now()
+ if(now-lastWheel>160)landingUntil=0
+ lastWheel=now
+ const stop=candleStop()
+ if(now<landingUntil){
+  if(e.cancelable)e.preventDefault()
+  return
+ }
+ if(scrollY>=stop-1)return
+ const pixels=e.deltaY*(e.deltaMode===1?16:e.deltaMode===2?innerHeight:1)
+ if(scrollY+pixels<stop*.78||!e.cancelable)return
+ e.preventDefault()
+ landingUntil=now+1650
+ jump('#events')
+},{passive:false})
+addEventListener('touchstart',e=>{
+ landingUntil=0
+ touchFromAbove=e.touches.length===1&&scrollY<candleStop()-2&&menu.getAttribute('aria-expanded')!=='true'&&!document.querySelector('dialog[open]')
+ document.documentElement.classList.toggle('candle-swipe',touchFromAbove)
+},{passive:true})
+addEventListener('touchcancel',endSwipe,{passive:true})
+addEventListener('scrollend',endSwipe)
 function jump(id){
- const y=id==='#events'?stage.offsetHeight*1.1:id==='#home'?0:id==='#album'?$('#fold').getBoundingClientRect().top+scrollY:$(id).getBoundingClientRect().top+scrollY-header.offsetHeight
+ endSwipe()
+ const y=id==='#events'?candleStop():id==='#home'?0:id==='#album'?$('#fold').getBoundingClientRect().top+scrollY:$(id).getBoundingClientRect().top+scrollY-header.offsetHeight
  scrollTo({top:y,behavior:reduced.matches?'instant':'smooth'})
 }
 all('a[href^="#"]').forEach(a=>a.onclick=e=>{
@@ -159,7 +196,12 @@ function syncCandleWindow(){
  }
 }
 function onScroll(){
- progress=clamp(scrollY/(stage.offsetHeight*1.1))
+ // Some WebViews ignore snap-stop during a high velocity fling.
+ if(touchFromAbove&&scrollY>candleStop()+2){
+  endSwipe()
+  scrollTo({top:candleStop(),behavior:'instant'})
+ }
+ progress=clamp(scrollY/candleStop())
  header.style.setProperty("--backing",ease((progress-.8)/.2))
  syncCandleWindow()
  transition(progress)
