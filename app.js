@@ -53,7 +53,7 @@ function intro(){
  words.style.left=(M?47+6*u:22+56*u)+'%'
  words.style.top=(M?74+arc:47+29*arc)+'%'
  words.style.transform='translate(-50%,-50%) scale('+(M?1:1-.19*arc)+')'
- video.style.objectPosition=(M?91-51*u:74-36*u)+'% center'
+ video.style.objectPosition=(M?91-51*u:74-36*u)+'% top'
  all('h1 b').forEach((b,j)=>b.style.transform='translateY('+(-100*ease((T-6.36-Math.floor(j/2)*1.03)/.72))+'%)')
 }
 const paint=$('#paint'),pc=paint.getContext('2d')

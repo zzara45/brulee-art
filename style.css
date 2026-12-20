@@ -180,3 +180,11 @@ body:has(dialog[open]){overflow:hidden}
 .photo{padding:0!important;border:7px solid #fffdfa}
 .photo[data-crop]:not([data-crop=""]) img{bottom:auto;right:auto}
 body.intro .foot{pointer-events:none;visibility:hidden}
+@media(min-aspect-ratio: 19/10){
+ .cake img{object-position:center top}
+ .hero video{top:clamp(20px,4.6vh,52px);height:calc(100% - clamp(20px,4.6vh,52px));mask-image:linear-gradient(transparent,black 6%)}
+}
+@media(max-height:500px) and (orientation:landscape){
+ .hero video,.cake img{top:30px;height:calc(100% - 30px);mask-image:linear-gradient(transparent,black 7%)}
+ .cake{background:#fffaf4}
+}
