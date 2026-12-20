@@ -128,9 +128,6 @@ function transition(t){
  const still=reduced.matches
  const reveal=ease((t-.18)/.68)
  cake.style.opacity=still?reveal:1
- // The sticky scene is already in the viewport while the painting is playing.
- if(t>=.56&&!cake.hasAttribute('data-entered'))cake.setAttribute('data-entered','')
- else if(t<.25)cake.removeAttribute('data-entered')
  cake.style.visibility=t<=.18?'hidden':'visible'
  cake.style.maskImage=still||reveal===1?'none':
   `linear-gradient(171deg,transparent ${116*reveal-16}%,black ${116*reveal}%)`
@@ -149,9 +146,22 @@ function transition(t){
  cake.inert=t<=.65
  cake.style.setProperty('--progress',ease((t-.7)/.3)*100+'%')
 }
+// The scene stays pinned during the first wipe. Its own photo should open
+// only after the wipe reaches it, and re-arm once it scrolls past the header.
+const candlePhoto=cake.querySelector('img')
+function syncCandleWindow(){
+ const height=candlePhoto.offsetHeight
+ const visible=stage.getBoundingClientRect().top+candlePhoto.offsetTop+height-header.offsetHeight
+ if(progress<.52 || visible<=0){
+  cake.removeAttribute('data-entered')
+ }else if(progress>=.7 && visible>=height*.32 && !cake.hasAttribute('data-entered')){
+  cake.setAttribute('data-entered','')
+ }
+}
 function onScroll(){
  progress=clamp(scrollY/(stage.offsetHeight*1.1))
  header.style.setProperty("--backing",ease((progress-.8)/.2))
+ syncCandleWindow()
  transition(progress)
  if(progress>.9&&!video.paused){video.pause();pausedAway=true}
  else if(progress<.8&&pausedAway&&!manual){pausedAway=false;play()}
