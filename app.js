@@ -8,7 +8,7 @@ function controls(){
 }
 function play(){
  freeze=false
- video.play().catch(()=>{manual=true;freeze=true;controls()})
+ video.play().catch(()=>{manual=true;freeze=true;controls();intro()})
 }
 $('#pause').onclick=()=>{
  if(video.ended){
@@ -47,21 +47,47 @@ function intro(){
  const big=M?Math.min(w*.8,h*.51):Math.min(w*.47,h*.92)
  const travel=(x,y)=>x+(y-x)*z
  mark.style.width=travel(big,small)+'px'
- mark.style.left=travel(w*.5,w*.96-small*.5)+'px'
+ mark.style.left=travel(w*.5,w*.04+small*.5)+'px'
  mark.style.top=(travel(h*.46,header.offsetHeight*.49)-Math.sin(z*Math.PI)*h*.07)+'px'
  document.body.classList.toggle('intro',z<.99)
  header.inert=z<.99
  hero.style.setProperty('--intro',1-ease(z*2.6))
- $('h1').style.top=h*.46+big*.235+'px'
- const u=ease((T-5.62)/3.35)
+ // The return follows the same frames, so the portrait crop tracks her both ways.
+ const frameTime=Math.min(T,502/24-T)
+ const u=ease((frameTime-5.62)/3.35)
  video.style.objectPosition=(M?91-51*u:74-36*u)+'% top'
- const returned=video.ended||video.error||freeze
- hero.classList.toggle('returned',!!returned)
+ const finish=freeze||video.error?1:ease((T-15.6)/3.55)
  const side=M?50:22+56*u
- words.style.left=(returned&&!M?22:side)+'%'
- words.style.top=(M?79:51+29*Math.sin(Math.PI*u)**2)+'%'
- words.style.opacity=Math.max(ease((T-.95)/1.5),ease(progress*8),returned?1:0)
+ const y=M?76-13*finish:51+24*Math.sin(Math.PI*u)**2
+ words.style.left=travel(50,side+(50-side)*finish)+'%'
+ words.style.top=travel(h*.46+big*.235,h*y/100)+'px'
+ words.style.setProperty('--move',z)
+ words.style.setProperty('--end',finish)
+ words.style.setProperty('--show',freeze||video.error?1:ease((T-.96)/1.32))
+ words.style.opacity=1-ease((progress-.14)/.34)
 }
+const lines=[
+ 'Свадьба, в которой узнают вас двоих',
+ 'День рождения за одним длинным столом',
+ 'Ужин с теми, кого давно не видели',
+ 'Годовщина в месте вашей первой встречи'
+]
+const typed=$('.typing')
+let phrase=0,count=0,back=false
+function typeLine(){
+ if(reduced.matches){typed.textContent=lines[0];return}
+ if((video.currentTime<17.5&&!freeze&&!video.error)||progress>.45||document.hidden){
+   setTimeout(typeLine,300);return
+ }
+ const line=lines[phrase]
+ count+=back?-1:1
+ typed.textContent=line.slice(0,count)
+ let wait=back?33:77
+ if(count===line.length){back=true;wait=2550}
+ if(count===0){back=false;phrase=(phrase+1)%lines.length;wait=340}
+ setTimeout(typeLine,wait)
+}
+typeLine()
 const paint=$('#paint'),pc=paint.getContext('2d')
 const W=720,H=405,sin=Math.sin,rnd=i=>Math.abs(sin(i*234.7+1)*73456.65)%1
 paint.width=W;paint.height=H
