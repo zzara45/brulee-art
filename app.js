@@ -2,7 +2,7 @@ const $=s=>document.querySelector(s), all=s=>[...document.querySelectorAll(s)]
 const video=$('video'),hero=$('.hero'),cake=$('.cake'),stage=$('.stage'),header=$('header'),menu=$('#menu')
 const reduced=matchMedia('(prefers-reduced-motion: reduce)'),portrait=matchMedia('(max-aspect-ratio:11/10)')
 const clamp=t=>Math.max(0,Math.min(1,t)),ease=t=>clamp(t)**2*(3-2*clamp(t))
-let freeze=reduced.matches,manual=false,pausedAway=false,progress=0,painted=-1,stamp=0,wind=0
+let freeze=reduced.matches,manual=false,pausedAway=false,progress=0,stamp=0,wind=0
 function controls(){
  $('#pause').textContent=video.ended?'Повторить':freeze||video.paused?'Смотреть':'Пауза'
 }
@@ -41,7 +41,7 @@ menu.onclick=()=>menu.setAttribute('aria-expanded',menu.getAttribute('aria-expan
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeNav()})
 document.addEventListener('click',e=>{if(!header.contains(e.target))closeNav()})
 // Only the gesture that approaches the candles from above should pause here.
-function candleStop(){return stage.offsetHeight*.95}
+function candleStop(){return stage.offsetHeight}
 let lastWheel=-Infinity,landingUntil=0,touchFromAbove=false
 function endSwipe(){
  touchFromAbove=false
@@ -112,7 +112,8 @@ function intro(){
  words.style.setProperty('--move',z)
  words.style.setProperty('--end',finish)
  words.style.setProperty('--show',freeze||video.error?1:ease((T-.96)/1.32))
- words.style.opacity=1-ease((progress-.14)/.34)
+ words.style.opacity=1-ease((progress-.32)/.32)
+ $('.foot').style.opacity=1-ease(progress/.16)
 }
 const lines=[
  'Свадьба, в которой узнают вас двоих',
@@ -136,75 +137,24 @@ function typeLine(){
  setTimeout(typeLine,wait)
 }
 typeLine()
-const paint=$('#paint'),pc=paint.getContext('2d')
-const W=360,H=203,sin=Math.sin,rnd=i=>Math.abs(sin(i*234.7+1)*73456.65)%1
-paint.width=W;paint.height=H
-const d=pc.createImageData(W,H),pix=d.data,F=new Float32Array(W*H)
-let paintReady=false
-function preparePaint(){
- if(paintReady)return
- paintReady=true
- for(let col=0;col<W;col++){
- const x=col*2
- const curve=43*sin(x*.01)+19*sin(x*.008+.7)+9*sin(x*.023+3)
- for(let row=0;row<H;row++){
-  const y=row*2
-  let i=row*W+col,u=y+curve+sin(x*.01+y*.021)*14-x*.23,j=Math.floor(u/122),s=u-j*122,m=j%2==0?col:W-col
-  F[i]=1-(u+250)/810+.06*sin(s*.048+x*.004)+.031*sin(s*.15)+.018*rnd(Math.floor(u*1.3))+.047*m/W
-  let v=241+sin(u*2)+sin(u*.52)*1.5+sin(.12*u)*3+16*Math.exp(-s*.22)-29*Math.exp((s-122)*.15)+rnd(i)*7
-  pix[4*i]=v+6;pix[4*i+1]=v;pix[4*i+2]=v-6
- }
-}
-}
-if(!reduced.matches && 'requestIdleCallback' in window)requestIdleCallback(preparePaint)
-// Keep the translucent train inside the opening scene. The album scrolls normally.
-let fadeTimer
-function transition(t){
- if(t===painted)return
- painted=t
- const still=reduced.matches
- const reveal=ease((t-.18)/.68)
- cake.style.opacity=still?reveal:1
- cake.style.visibility=t<=.18?'hidden':'visible'
- cake.style.maskImage=still||reveal===1?'none':
-  `linear-gradient(171deg,transparent ${116*reveal-16}%,black ${116*reveal}%)`
- paint.hidden=still||t<=.17||t>=.88
- clearTimeout(fadeTimer)
- if(!paint.hidden){
-  preparePaint()
-  const f=(t-.14)*2.12-.25
-  const strength=33*ease((t-.17)/.15)*ease((.88-t)/.15)
-  for(let i=0;i<F.length;i++)pix[4*i+3]=strength*ease(1-Math.abs(f-F[i])/.31)
-  pc.putImageData(d,0,0)
-  paint.style.opacity=1
-  fadeTimer=setTimeout(()=>{paint.style.opacity=0},100)
- }else paint.style.opacity=0
- hero.inert=t>.5
- cake.inert=t<=.65
- cake.style.setProperty('--progress',ease((t-.7)/.3)*100+'%')
-}
-// The scene stays pinned during the first wipe. Its own photo should open
-// only after the wipe reaches it, and re-arm once it scrolls past the header.
+// Follow the photo in document flow, including when returning from the album.
 const candlePhoto=cake.querySelector('img')
 function syncCandleWindow(){
  const height=candlePhoto.offsetHeight
- const visible=stage.getBoundingClientRect().top+candlePhoto.offsetTop+height-header.offsetHeight
- if(progress<.52 || visible<=0){
+ const visible=cake.getBoundingClientRect().top+candlePhoto.offsetTop+height-header.offsetHeight
+ if(progress<.12 || visible<=0){
   cake.removeAttribute('data-entered')
- }else if(progress>=.7 && visible>=height*.32 && !cake.hasAttribute('data-entered')){
+ }else if(progress>=.32 && visible>=height*.32 && !cake.hasAttribute('data-entered')){
   cake.setAttribute('data-entered','')
  }
 }
 function onScroll(){
- // Some WebViews ignore snap-stop during a high velocity fling.
- if(touchFromAbove&&scrollY>candleStop()+2){
-  endSwipe()
-  scrollTo({top:candleStop(),behavior:'instant'})
- }
  progress=clamp(scrollY/candleStop())
  header.style.setProperty("--backing",ease((progress-.8)/.2))
  syncCandleWindow()
- transition(progress)
+ hero.inert=progress>=.98
+ cake.inert=progress<.25
+ cake.style.setProperty('--progress',ease((progress-.7)/.3)*100+'%')
  if(progress>.9&&!video.paused){video.pause();pausedAway=true}
  else if(progress<.8&&pausedAway&&!manual){pausedAway=false;play()}
  intro()
